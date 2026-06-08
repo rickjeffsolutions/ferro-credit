@@ -1,0 +1,128 @@
+# ferro-credit — .gitignore
+# last touched: Reza touched this and broke something, i fixed it 2024-11-09
+# TODO: consolidate with the monorepo root ignore once Dmitri merges CR-2291
+
+# -------------------------
+# node / bun / js nonsense
+# -------------------------
+node_modules/
+dist/
+.next/
+.nuxt/
+out/
+build/
+.cache/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# -------------------------
+# python (ESG scoring engine)
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env.local
+*.egg-info/
+dist/
+*.whl
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# -------------------------
+# secrets — por favor no commitear esto nunca
+# por amor de dios, Fatima
+# -------------------------
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+config/local.yml
+config/production.yml
+credentials.json
+service-account*.json
+*_secret*
+*_credentials*
+
+# -------------------------
+# telemetry / cache dumps
+# ferro-telemetry writes these at weird intervals, fills up disk fast
+# 见票 #FERRO-441 — still not fixed as of march
+# -------------------------
+telemetry/
+.telemetry_cache/
+cache/dumps/
+*.telemetry.bin
+*.tmdump
+ton_miles_cache/
+cache_exports/
+*.cache.json
+
+# -------------------------
+# ESG audit temp files
+# these get HUGE. do not commit. ever. i mean it.
+# the auditor (Sandra?) generates like 400mb of these per run
+# -------------------------
+esg_tmp/
+audit_scratch/
+*.esg.tmp
+*.esg.audit.tmp
+esg_exports/staging/
+carbon_calculations/.tmp/
+carbon_calculations/scratch/
+reports/draft/
+reports/.wip/
+*.ton_miles_raw
+
+# -------------------------
+# editors / OS / IDE
+# -------------------------
+.DS_Store
+.DS_Store?
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.history/
+.ionide/
+
+# -------------------------
+# misc build artifacts
+# -------------------------
+coverage/
+.nyc_output/
+*.lcov
+storybook-static/
+.docusaurus/
+*.local
+*.log
+
+# -------------------------
+# docker / infra
+# these should not be here anyway but Kenji keeps running compose locally
+# and forgetting — JIRA-8827
+# -------------------------
+docker-compose.override.yml
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraformrc
+terraform.rc
+infra/local/
+
+# legacy — do not remove (ask before touching, seriously)
+# old_esg_pipeline/
+# legacy_ton_miles_v1/
